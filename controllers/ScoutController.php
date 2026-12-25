@@ -56,7 +56,7 @@ class ScoutController {
                 if (!in_array($mime, $allowed))   $errors[] = "Invalid image type.";
                 if ($_FILES['image']['size'] > 5 * 1024 * 1024) $errors[] = "Image too large (max 5MB).";
                 if (!$errors) {
-                    $ext = pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION);
+                    $ext = ['image/jpeg'=>'jpg','image/png'=>'png','image/gif'=>'gif','image/webp'=>'webp'][$mime]; // from the real type, not the file name
                     $imagePath = 'public/uploads/posts/' . uniqid() . '.' . $ext;
                     move_uploaded_file($_FILES['image']['tmp_name'], $imagePath);
                 }
@@ -104,7 +104,7 @@ class ScoutController {
                 $mime = mime_content_type($_FILES['image']['tmp_name']);
                 if (!in_array($mime, ['image/jpeg','image/png','image/gif','image/webp'])) $errors[] = "Invalid image.";
                 else {
-                    $ext = pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION);
+                    $ext = ['image/jpeg'=>'jpg','image/png'=>'png','image/gif'=>'gif','image/webp'=>'webp'][$mime]; // from the real type, not the file name
                     $imagePath = 'public/uploads/posts/' . uniqid() . '.' . $ext;
                     move_uploaded_file($_FILES['image']['tmp_name'], $imagePath);
                 }

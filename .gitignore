@@ -1,0 +1,12 @@
+# uploaded files (keep the folders and the sample pictures)
+public/uploads/posts/*
+!public/uploads/posts/.gitkeep
+!public/uploads/posts/sample-*.jpg
+public/uploads/profiles/*
+!public/uploads/profiles/.gitkeep
+
+# editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

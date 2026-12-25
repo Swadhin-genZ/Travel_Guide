@@ -37,6 +37,12 @@ class Post {
         return $stmt->execute();
     }
 
+    public function updateImage($id, $imagePath) {
+        $stmt = $this->conn->prepare("UPDATE posts SET image_path=? WHERE id=?");
+        $stmt->bind_param("si", $imagePath, $id);
+        return $stmt->execute();
+    }
+
     public function delete($id) {
         $stmt = $this->conn->prepare("DELETE FROM posts WHERE id=?");
         $stmt->bind_param("i", $id);
@@ -61,12 +67,18 @@ class Post {
         return $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
     }
 
-    public function filter($country, $genre, $cost) {
+    public function filter($country, $genre, $cost, $q = null) {
         $sql = "SELECT * FROM posts WHERE status='approved'";
         $params = []; $types = "";
         if ($country) { $sql .= " AND country=?"; $params[] = $country; $types .= "s"; }
         if ($genre)   { $sql .= " AND genre=?";   $params[] = $genre;   $types .= "s"; }
         if ($cost)    { $sql .= " AND cost_level=?"; $params[] = $cost;  $types .= "s"; }
+        if ($q) {
+            $sql .= " AND (title LIKE ? OR country LIKE ?)";
+            $like = "%$q%";
+            $params[] = $like; $params[] = $like; $types .= "ss";
+        }
+        $sql .= " ORDER BY created_at DESC";
         $stmt = $this->conn->prepare($sql);
         if ($params) $stmt->bind_param($types, ...$params);
         $stmt->execute();

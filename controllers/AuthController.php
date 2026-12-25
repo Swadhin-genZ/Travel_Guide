@@ -49,7 +49,7 @@ class AuthController {
             if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = "Invalid email.";
             if (strlen($pass) < 8)               $errors[] = "Password must be at least 8 characters.";
             if ($pass !== $confirm)              $errors[] = "Passwords do not match.";
-            if (!in_array($role, ['admin','scout','user'])) $errors[] = "Invalid role.";
+            if (!in_array($role, ['scout','user'])) $errors[] = "Invalid role.";
 
             if (!$errors) {
                 $userModel = new User($conn);
@@ -139,7 +139,7 @@ class AuthController {
                 if (!in_array($mime, $allowed))    $errors[] = "Invalid image type.";
                 if ($_FILES['profile_picture']['size'] > 2 * 1024 * 1024) $errors[] = "Image too large (max 2MB).";
                 if (!$errors) {
-                    $ext = pathinfo($_FILES['profile_picture']['name'], PATHINFO_EXTENSION);
+                    $ext = ['image/jpeg'=>'jpg','image/png'=>'png','image/gif'=>'gif','image/webp'=>'webp'][$mime]; // from the real type, not the file name
                     $picturePath = 'public/uploads/profiles/' . uniqid() . '.' . $ext;
                     move_uploaded_file($_FILES['profile_picture']['tmp_name'], $picturePath);
                 }

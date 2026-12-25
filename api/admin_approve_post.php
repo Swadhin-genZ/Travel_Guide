@@ -22,7 +22,16 @@ if (!$req) { echo json_encode(['success' => false, 'message' => 'Not found']); e
 if ($action === 'approve') {
     $postData = json_decode($req['post_data'], true);
     $postModel = new Post($conn);
-    $postModel->createFromRequest($req['scout_id'], $postData, $req['image_path']);
+    if ($req['original_post_id'] && $postModel->getById($req['original_post_id'])) {
+        // Change request: update the existing post instead of publishing a copy
+        $postModel->update($req['original_post_id'], $postData['title'], $postData['short_history'],
+            $postData['country'], $postData['genre'], $postData['cost_level'], $postData['travel_medium_info']);
+        if ($req['image_path']) {
+            $postModel->updateImage($req['original_post_id'], $req['image_path']);
+        }
+    } else {
+        $postModel->createFromRequest($req['scout_id'], $postData, $req['image_path']);
+    }
     $prModel->updateStatus($id, 'approved');
     echo json_encode(['success' => true]);
 } elseif ($action === 'reject') {
