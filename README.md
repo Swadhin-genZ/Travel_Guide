@@ -2,7 +2,11 @@
 
 A full-stack travel web application built with plain PHP (MVC), MySQL and JavaScript. Scouts submit destinations, admins review them, and verified travellers browse, search, compare costs, comment and save places to a wishlist.
 
-[![Watch the showcase video](docs/showcase-cover.jpg)](docs/showcase.mp4)
+[![Watch the showcase video](docs/showcase-cover.jpg)]
+
+https://github.com/user-attachments/assets/858d8d95-2a9b-4ce6-961b-c4069690afd7
+
+
 
 ![Browse page](docs/screenshots/browse.jpg)
 
