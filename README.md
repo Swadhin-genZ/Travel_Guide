@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/cf121d89-755c-4202-a469-ea43e6d99211
+
 # Travel Guide
 
 A full-stack travel web application built with plain PHP (MVC), MySQL and JavaScript. Scouts submit destinations, admins review them, and verified travellers browse, search, compare costs, comment and save places to a wishlist.
